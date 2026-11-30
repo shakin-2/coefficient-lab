@@ -268,12 +268,32 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
 @media (min-width: 900px) and (min-height: 540px) {
   html, body { height: 100%; }
   .wrap { height: 100%; max-width: 1500px; container-type: size; grid-template-columns: auto auto; justify-content: center; align-content: center; gap: 28px; }
-  .stage-col, .side { --sideW: clamp(360px, 34vw, 480px); --stageW: min(100cqw - var(--sideW) - 28px, 200cqh - 4px); }
-  .stage-col { width: var(--stageW); }
+  .stage-col, .side { --sideW: clamp(360px, 34vw, 480px); --stageW: min(100cqw - var(--sideW) - 28px, 200cqh - 4px - 300px); }   /* 下に反応式を出す分だけ、ドット絵の高さをあける */
+  .stage-col { width: var(--stageW); display: flex; flex-direction: column; gap: 14px; }
+  .side { height: min(100cqh, calc((var(--stageW) - 6px) / 2 + 6px + 220px)); }
+  /* ドット絵の下に、いまの問題の化学反応式を大きく表示 */
+  .bigeq { margin: var(--px); background: var(--paper); color: var(--ink); --c: var(--ink); padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px;
+    font-family: var(--f-chem); font-weight: 600; font-size: clamp(1.2rem, 2.2cqw, 2.3rem); line-height: 1.5; text-align: center; }
+  .bigeq .c { font-family: var(--f-pixel); font-weight: 400; color: var(--head); margin-right: 2px; }
+  .bigeq .c.one { color: var(--muted); opacity: .35; }
+  .bigeq .c.auto { color: #d0303c; opacity: 1; }
+  .bigeq .ar { font-family: var(--f-pixel); font-weight: 400; color: var(--muted); }
+  .bigeq.ok { --c: var(--ok); }
+  .bigeq .chem sub { font-size: .62em; }
+  .bigeq .bterm { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px; cursor: pointer; }
+  .bigeq .bterm.sel { background: var(--sel); box-shadow: 0 0 0 2px var(--gold); }
+  .bigeq .bst { display: grid; justify-items: center; line-height: 1; }
+  .bigeq .bst button { border: 0; background: transparent; color: var(--accent); font-family: var(--f-pixel); font-size: .5em; line-height: 1; padding: 3px 8px; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .bigeq .bst button:hover:not(:disabled) { background: var(--sel); }
+  .bigeq .bst button:disabled { color: var(--off); cursor: default; }
+  .bigeq .bst .c { margin: 0; }
+
   .side { width: var(--sideW); height: min(100cqh, calc((var(--stageW) - 6px) / 1.2 + 6px)); display: flex; flex-direction: column; gap: 12px; overflow-y: auto; padding: 4px; }
   .hud { flex-direction: column; align-items: stretch; gap: 6px; }
   .talk { font-size: clamp(13px, 1.4vw, 19px); }
 }
+#bigEq.bigeq { display: none; }
+@media (min-width: 900px) and (min-height: 540px) { #bigEq.bigeq:not([hidden]) { display: flex; } }
 @media (max-width: 899px) {
   html { scroll-padding-top: calc(50vw + 24px); }
   .stage-col { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--page); padding-block: 6px 4px; margin-top: -6px; }
@@ -305,6 +325,7 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
         <p id="endMsg"></p>
       </div>
     </div>
+    <div class="bigeq px" id="bigEq" hidden></div>
   </div>
 
   <div class="side">
@@ -1102,6 +1123,7 @@ function renderMenu() {
 }
 function toMenu() {
   if (S.step === "game") recordCur();
+  $("bigEq").hidden = true;
   S.step = "menu"; show("menu"); $("meta").hidden = true;
   $("titleScreen").hidden = false; $("endScreen").hidden = true; $("talk").hidden = true;
   scene.active = false; scene.fx = null;
@@ -1193,6 +1215,16 @@ function updateScene() {
   else if (S.hint) scene.lamp = judge().balanced ? "ok" : "off";
 }
 
+function renderBigEq(p, lock) {
+  const auto = S.res[S.idx] && S.res[S.idx].auto;
+  const bt = (f, j) => `<span class="bterm${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bst">
+      <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-label="係数を増やす" ${S.coefs[j] >= MAX || lock ? "disabled" : ""}>△</button>
+      <span class="c${auto ? " auto" : S.coefs[j] === 1 ? " one" : ""}">${S.coefs[j]}</span>
+      <button type="button" tabindex="-1" data-j="${j}" data-d="-1" aria-label="係数を減らす" ${S.coefs[j] <= MIN || lock ? "disabled" : ""}>▽</button>
+    </span>${fmt(f)}</span>`;
+  $("bigEq").innerHTML = p.L.map((f, j) => bt(f, j)).join('<span class="ar">+</span>') + '<span class="ar">⟶</span>' + p.R.map((f, k) => bt(f, k + p.L.length)).join('<span class="ar">+</span>');
+  $("bigEq").classList.toggle("ok", S.solved); $("bigEq").hidden = false;
+}
 function renderEquation() {
   const p = cur(), lock = S.solved || S.shown || S.life <= 0;
   const term = (f, j) => `
@@ -1207,6 +1239,7 @@ function renderEquation() {
   const side = (arr, off) => `<div class="sidegrp">${arr.map((f, k) => (k ? '<span class="op">+</span>' : "") + term(f, k + off)).join("")}</div>`;
   $("eq").innerHTML = side(p.L, 0) + '<span class="arrow">⟶</span>' + side(p.R, p.L.length);
   $("eq").classList.toggle("ok", S.solved);
+  renderBigEq(p, lock);
 }
 function renderLedger() {
   const box = $("ledger");
@@ -1227,7 +1260,7 @@ function renderMeta() {
   $("score").textContent = `★ ${total()} / ${S.set.length * 3}`;
   $("qno").textContent = `第 ${S.idx + 1} 問　${LV_NAME[cur().lv]}${cur().ion ? "・イオン反応式" : ""}`;
   $("qname").textContent = cur().name;
-  $("taps").textContent = `タップ ${S.taps}${S.miss ? `　失敗 ${S.miss}` : ""}`;
+  $("taps").textContent = S.miss ? `失敗 ${S.miss}` : "";   // タップ数は表示しない（まちがえた回数だけ）
   const done = S.solved || S.shown || S.life <= 0;
   $("playRow").hidden = done; $("nextRow").hidden = !done; $("askRow").hidden = done;
   const last = S.idx + 1 >= S.set.length || S.life <= 0;
@@ -1334,6 +1367,7 @@ function next() {
 }
 function finish() {
   S.step = "end";
+  $("bigEq").hidden = true;
   const t = total(), max = S.set.length * 3, k = keyOf(S.lv), out = S.life <= 0;
   const isBest = !out && (best[k] == null || t > best[k]);
   if (isBest) { best[k] = t; store.set("keisu.best", best); }
@@ -1421,7 +1455,7 @@ function qtyPairs(p) {
     if (xi === yi) return;
     const MX = molarMass(X), MY = molarMass(Y);
     const froms = p.lv === 0 ? ["n"] : ["n", "m", ...(canN(X) ? ["N"] : []), ...(canV(X) ? ["V"] : [])],   // 初級は、与える量を物質量だけにする
-          tos = ["n", "m", ...(canN(Y) ? ["N"] : []), ...(canV(Y) ? ["V"] : [])];
+          tos = p.lv === 0 ? ["n"] : ["n", "m", ...(canN(Y) ? ["N"] : []), ...(canV(Y) ? ["V"] : [])];   // 初級は、答える量も物質量だけ
     froms.forEach(from => tos.forEach(to => N_CHOICES.forEach(ns => {
       if (from !== to && from !== "n" && to !== "n") return;   // 同じ単位どうしか、条件か解答のどちらかが物質量
       const nx = +ns, ny = nx * p.a[yi] / p.a[xi];
@@ -1509,10 +1543,10 @@ function xsPlan(p) {   // この反応で作れる「問いかた・単位・求
   if (p.L.length !== 2 || !p.L.concat(p.R).every(f => SUB[f])) return [];
   const sp = [...p.L, ...p.R], A = p.L[0], B = p.L[1], out = [];
   const us = (p.lv === 0 ? ["n"] : ["n", "m", "V", "N"]).filter(u => okU(u, A) && okU(u, B));   // 初級は、与える量を物質量だけにする
-  const tosFor = (u, f) => (u === "n" ? ["n", "m", "V", "N"] : ["n", u]).filter(t => okU(t, f));
+  const tosFor = (u, f) => p.lv === 0 ? ["n"] : (u === "n" ? ["n", "m", "V", "N"] : ["n", u]).filter(t => okU(t, f));   // 初級は、答える量も物質量だけ
   us.forEach(u => {
     p.R.forEach((Y, k) => tosFor(u, Y).forEach(to => out.push({ type: "prod", u, yi: k + 2, to })));
-    ["n", ...(u === "n" ? ["m", "V", "N"] : [u])].forEach(to => out.push({ type: "left", u, to }));
+    (p.lv === 0 ? ["n"] : ["n", ...(u === "n" ? ["m", "V", "N"] : [u])]).forEach(to => out.push({ type: "left", u, to }));
     if (p.lv === 2 && (u === "n" || u === "V") && sp.some(canV)) out.push({ type: "gas", u, to: "V" });
   });
   return out;
@@ -1787,6 +1821,10 @@ function renderQty() {
   $("qname").textContent = p.name;
   $("taps").textContent = S.miss ? `失敗 ${S.miss}` : "";
   $("qEq").innerHTML = eqHtml(p);
+  // ドット絵の下の大きな反応式（量的関係モード：係数つき）
+  { const bt = (f, j) => `<span>${p.a[j] > 1 ? `<span class="c${S.res[S.idx] && S.res[S.idx].auto ? " auto" : ""}">${p.a[j]}</span>` : ""}${fmt(f)}</span>`;
+    $("bigEq").innerHTML = p.L.map((f, j) => bt(f, j)).join('<span class="ar">+</span>') + '<span class="ar">⟶</span>' + p.R.map((f, k) => bt(f, k + p.L.length)).join('<span class="ar">+</span>'); }
+  $("bigEq").classList.toggle("ok", S.solved); $("bigEq").hidden = false;
   const st1 = q.xs && q.stage === 1 && !done;
   $("qText").innerHTML = q.text + (q.xs ? `<br>${st1 ? `<b>① ${q.ask1}</b>` : `② ${q.ask2}`}` : "");
   $("xsPick").hidden = !st1; $("calcWrap").hidden = st1; $("xsHow").hidden = !q.xs;
@@ -2015,6 +2053,18 @@ $("eq").addEventListener("click", e => {
   if (holdFired) { holdFired = false; return; }
   step(+b.dataset.j, +b.dataset.d);
 });
+$("bigEq").addEventListener("pointerdown", e => {
+  if (S.mode === "qty" || S.step !== "game") return;
+  const b = e.target.closest(".bst button"), t = e.target.closest(".bterm");
+  if (b) {
+    if (b.disabled) return;
+    e.preventDefault();
+    const j = +b.dataset.j, d = +b.dataset.d;
+    S.sel = j; kb = false; step(j, d);
+    holdT = setTimeout(() => { repT = setInterval(() => step(j, d), 110); }, 420);
+  } else if (t) { S.sel = +t.dataset.j; renderEquation(); }
+});
+$("bigEq").addEventListener("contextmenu", e => { if (e.target.closest(".bst")) e.preventDefault(); });
 $("eq").addEventListener("contextmenu", e => { if (e.target.closest(".stepper")) e.preventDefault(); });
 // キーボード：←→ で物質を選ぶ、↑↓ で係数、Enter で反応させる／つぎの問題へ（フォーカスの位置に関係なく使える）
 $("eq").addEventListener("focusin", e => {
