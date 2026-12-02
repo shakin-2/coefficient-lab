@@ -684,11 +684,6 @@ const PROBLEMS = [
     P_("銀と濃硝酸", ["Ag", "HNO3"], ["AgNO3", "NO2", "H2O"], [1, 2, 1, 1, 1]),
     P_("銅と熱濃硫酸", ["Cu", "H2SO4"], ["CuSO4", "SO2", "H2O"], [1, 2, 1, 1, 2]),
     P_("二酸化硫黄と硫化水素", ["SO2", "H2S"], ["S", "H2O"], [1, 2, 3, 2]),
-    P_("過マンガン酸カリウムと塩酸", ["KMnO4", "HCl"], ["KCl", "MnCl2", "H2O", "Cl2"], [2, 16, 2, 2, 8, 5]),
-    P_("過マンガン酸カリウムと硫酸鉄(II)", ["KMnO4", "FeSO4", "H2SO4"], ["K2SO4", "MnSO4", "Fe2(SO4)3", "H2O"], [2, 10, 8, 1, 2, 5, 8]),
-    P_("過マンガン酸カリウムとシュウ酸", ["KMnO4", "(COOH)2", "H2SO4"], ["K2SO4", "MnSO4", "CO2", "H2O"], [2, 5, 3, 1, 2, 10, 8]),
-    P_("過マンガン酸カリウムと二酸化硫黄", ["KMnO4", "SO2", "H2O"], ["K2SO4", "MnSO4", "H2SO4"], [2, 5, 2, 1, 2, 2]),
-    P_("二クロム酸カリウムと硫酸鉄(II)", ["K2Cr2O7", "FeSO4", "H2SO4"], ["K2SO4", "Cr2(SO4)3", "Fe2(SO4)3", "H2O"], [1, 6, 7, 1, 1, 3, 7]),
     P_("ヨウ化カリウムと過酸化水素", ["KI", "H2O2", "H2SO4"], ["K2SO4", "I2", "H2O"], [2, 1, 1, 1, 1, 2]),
     P_("チオ硫酸ナトリウムとヨウ素（ヨウ素滴定）", ["Na2S2O3", "I2"], ["Na2S4O6", "NaI"], [2, 1, 1, 2]),
     P_("二酸化ケイ素とフッ化水素酸", ["SiO2", "HF"], ["H2SiF6", "H2O"], [1, 6, 1, 2]),
@@ -1335,12 +1330,12 @@ function updateScene() {
 }
 
 function renderBigEq(p, lock) {
-  const auto = S.res[S.idx] && S.res[S.idx].auto;
-  const bt = (f, j) => `<span class="bterm col${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bline"><span class="bst">
+  const auto = S.res[S.idx] && S.res[S.idx].auto, atoms = p.lv !== 2;   // 上級は、物質の下の原子の□を出さない
+  const bt = (f, j) => `<span class="bterm${atoms ? " col" : ""}${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bline"><span class="bst">
       <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-label="係数を増やす" ${S.coefs[j] >= MAX || lock ? "disabled" : ""}>△</button>
       <span class="c${auto ? " auto" : S.coefs[j] === 1 ? " one" : ""}">${S.coefs[j]}</span>
       <button type="button" tabindex="-1" data-j="${j}" data-d="-1" aria-label="係数を減らす" ${S.coefs[j] <= MIN || lock ? "disabled" : ""}>▽</button>
-    </span>${fmt(f)}</span>${tutAtoms(f, S.coefs[j], false)}</span>`;
+    </span>${fmt(f)}</span>${atoms ? tutAtoms(f, S.coefs[j], false) : ""}</span>`;
   $("bigEq").innerHTML = p.L.map((f, j) => bt(f, j)).join('<span class="ar">+</span>') + '<span class="ar">⟶</span>' + p.R.map((f, k) => bt(f, k + p.L.length)).join('<span class="ar">+</span>') + atomNote(p);
   $("bigEq").classList.toggle("ok", S.solved); $("bigEq").hidden = false;
 }
