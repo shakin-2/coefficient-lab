@@ -74,6 +74,7 @@ body { font-family: var(--f-body); line-height: 1.7; font-size: 15px; }
 .overlay .big { font-size: clamp(1.4rem, 6vw, 2.4rem); color: var(--gold); letter-spacing: .1em; margin: 0; line-height: 1.3; }
 .overlay p { margin: 0; max-width: 32em; font-size: clamp(12px, 2.3vw, 15px); }
 .overlay .intro span { display: inline-block; }
+.overlay .intro { text-align: left; }   /* タイトル画面の説明は左そろえ（説明のかたまり自体は中央） */
 .overlay .intro b { color: var(--gold); font-weight: 400; }
 .overlay .rank b { color: var(--gold); font-weight: 400; font-size: 1.25em; }
 
@@ -206,6 +207,102 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
 .qans { margin: 0; font-family: var(--f-pixel); font-size: 1.05rem; color: var(--head); }
 .steps { margin: 0; padding-left: 1.4em; display: grid; gap: 4px; font-size: .92rem; }
 .steps sup, .qexplain sup, .msg sup { font-size: .62em; vertical-align: .6em; line-height: 0; }
+/* 講義 */
+#normalSec { display: grid; gap: 14px; }
+.tut-eq { margin: var(--px); background: var(--paper); color: var(--ink); --c: var(--ink); padding: 12px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 6px; font-size: 1.25rem; }
+.tut-eq.ok { --c: var(--ok); }
+.tut-eq .tterm { display: inline-flex; align-items: center; gap: 4px; padding: 2px 6px; }
+.tut-eq .tterm.on { background: var(--sel); box-shadow: 0 0 0 2px var(--gold); }
+.tut-eq .tc { font-family: var(--f-pixel); color: var(--head); min-width: 1ch; text-align: center; }
+.tut-eq .tc.q { color: var(--muted); }
+.tut-eq .tc.pend { color: var(--accent); border-bottom: 2px dashed var(--accent); padding: 0 2px; }   /* 選んでいる途中の係数 */
+.tut-eq .op, .tut-eq .arrow { font-family: var(--f-pixel); color: var(--muted); }
+.frac { display: inline-flex; flex-direction: column; align-items: center; font-size: .62em; line-height: 1.05; vertical-align: middle; }
+.frac span:first-child { border-bottom: 2px solid currentColor; padding: 0 2px; }
+.tut-step { background: var(--panel-2); padding: 10px 14px; display: grid; gap: 4px; }
+.tut-step p { margin: 0; }
+.tut-step .tq { font-weight: 700; font-size: 1.08em; color: var(--ink); background: linear-gradient(transparent 55%, #ffe08a 55%); }
+#tutPanel .qhead { flex-wrap: nowrap; align-items: flex-start; }
+#tutPanel .qhead > div { min-width: 0; }
+/* 反応の名前の下に、反応のようす（物質名と化学式）を太字・マーカーで出す */
+.tut-desc { margin: 4px 0 0; font-size: .95rem; line-height: 1.75; }
+.tut-desc[hidden] { display: none; }
+.tut-desc .tq { font-weight: 700; color: var(--ink); background: linear-gradient(transparent 55%, #ffe08a 55%); }
+#tutBack { flex: none; margin: var(--px) var(--px) 0 auto; }   /* 枠の右上 */
+/* 講義：物質の下の原子の□ */
+.tterm.col { flex-direction: column; align-items: flex-start; gap: 6px; vertical-align: top; }
+.tterm .tline { display: inline-flex; align-items: center; gap: 4px; }
+.atoms { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: .5em; }
+.atoms .arow { display: grid; grid-template-columns: repeat(6, max-content); justify-content: start; align-items: center; gap: 3px; }   /* 1 行 6 個で折り返す */
+.atoms .sq { display: block; width: .48em; height: .48em; box-shadow: 0 0 0 1.5px var(--ink); }
+.atoms .sq.half { width: .24em; }
+.atoms .qb { display: grid; place-items: center; font-size: .42em; width: 1.5em; height: 1.5em; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink); background: #fff7d6; font-style: normal; line-height: 1; font-family: var(--f-pixel); color: var(--ink); }   /* 電荷 1 つぶん */
+.atoms.pend { opacity: .55; }
+.atoms.pend .sq, .atoms.pend .qb { box-shadow: 0 0 0 1.5px var(--accent); }
+.bigeq.tut, .bigeq:has(.bterm.col) { align-items: flex-start; }
+.bigeq.tut .tterm { display: inline-flex; padding: 2px 6px; }
+.bigeq.tut .tterm.on { background: var(--sel); box-shadow: 0 0 0 2px var(--gold); }
+.bigeq.tut .tc { font-family: var(--f-pixel); font-weight: 400; color: var(--head); }
+.bigeq.tut .tc.q { color: var(--muted); }
+.bigeq.tut .tc.pend { color: var(--accent); border-bottom: 2px dashed var(--accent); }
+.bigeq.tut .ar { align-self: flex-start; margin-top: .1em; }
+.bigeq .bterm.col ~ .ar { align-self: flex-start; margin-top: .9em; }
+.tnote { margin: 0; font-size: .88rem; color: var(--text); background: var(--paper); box-shadow: inset 3px 0 0 var(--gold); padding: 4px 10px; }
+.tut-tblbox { display: grid; gap: 8px; padding: 6px 8px; margin: 0 -8px; }
+.tut-tblbox.look { background: #fff1c4; box-shadow: 0 0 0 3px var(--gold); animation: lookpulse 1.6s ease-in-out 2; }
+.tut-tblbox.look .tut-tbl td.n { font-size: 1.3rem; }
+.tut-tblbox.look .tut-tbl tr.focus td { background: #ffd23f; }
+.look-tag { font-size: .8rem; color: #a8325c; margin-left: 6px; }
+@keyframes lookpulse { 50% { box-shadow: 0 0 0 6px var(--gold); } }
+@media (prefers-reduced-motion: reduce) { .tut-tblbox.look { animation: none; } }
+.bigeq .bnote { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 12px; margin-top: 6px; padding-top: 6px; border-top: 2px dashed var(--line);
+  font-family: var(--f-pixel); font-weight: 400; font-size: .5em; color: var(--text); }
+.bigeq .bnote .bn { display: inline-flex; align-items: center; gap: 4px; }
+.bigeq .bnote .sq { display: block; width: 1em; height: 1em; box-shadow: 0 0 0 1.5px var(--ink); }
+.bigeq .bnote .qb { display: grid; place-items: center; width: 1.2em; height: 1.2em; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--ink); background: #fff7d6; font-style: normal; font-size: .9em; }
+.bigeq .bterm.col { flex-direction: column; align-items: flex-start; gap: 4px; }
+.bigeq .bterm .bline { display: inline-flex; align-items: center; gap: 2px; }
+.bigeq .bterm .atoms { font-size: .8em; padding-left: .3em; }
+.tut-h { font-family: var(--f-pixel); color: var(--head); }
+.tut-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; }
+.tut-picks .opt { text-align: center; padding: 10px 6px; }
+.tut-num { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 8px; }
+.tut-lab { margin-right: auto; font-size: .92rem; }
+.tut-val { font-family: var(--f-pixel); font-size: 1.6rem; min-width: 2.4em; text-align: center; color: var(--head); }
+.tut-val .frac { font-size: .75em; }
+/* △▽ をまとめた1つのボタン（△ 上・▽ 下。↑↓ キーでも変えられる） */
+.tut-spin { display: grid; justify-items: center; padding: 0 6px; border: 0; background: var(--paper); box-shadow: 0 0 0 2px var(--off); cursor: default; color: inherit; font: inherit; }
+.tut-spin:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tut-spin .sp { width: 48px; height: 26px; line-height: 26px; text-align: center; cursor: pointer; font-family: var(--f-pixel); font-size: 1rem; color: var(--accent);
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.tut-spin .sp:hover { background: var(--sel); }
+.tut-spin .tut-val { line-height: 1.1; }
+/* 講義：反応物・生成物を書く段（博士の試薬棚と同じ、わく＋タイル） */
+.wslot { font: inherit; color: var(--ink); min-width: 2.8em; min-height: 1.9em; padding: 0 8px; cursor: pointer; vertical-align: middle;
+  background: #fff; border: 2px dashed var(--line); white-space: nowrap; touch-action: manipulation; }
+.wslot.on { border: 2px solid var(--gold); background: var(--sel); }
+.wslot.ok { border: 2px solid var(--ok); background: #e3f2d6; }
+.wslot.ng { border: 2px solid var(--ng); background: #fbe0e0; }
+.wslot.drop { border: 2px solid var(--focus); background: #d9ecff; box-shadow: 0 0 0 3px rgba(47, 143, 216, .35); }
+.wslot:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wtray { display: flex; flex-wrap: wrap; gap: 8px; }
+#tutTray { display: grid; gap: 4px; background: var(--panel-2); padding: 8px 10px; }
+#tutTray[hidden] { display: none; }
+#tutTray .row-end { margin-top: -4px; }
+.wtile { font-size: 1.15rem; color: var(--text); background: var(--panel-2); --c: var(--line); border: 0; cursor: grab; min-width: 3em; padding: 6px 12px; margin: var(--px);
+  touch-action: none; user-select: none; -webkit-user-select: none; }
+.wtile:hover:not(:disabled) { --c: var(--gold); }
+.wtile:disabled { cursor: default; }
+.wtile.used { opacity: .3; }
+.wtile:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.wdrag { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -150%) scale(1.1); opacity: .95; box-shadow: 0 6px 12px rgba(42, 29, 20, .25); margin: 0; }
+.wside { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.wside .wrow { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 4px; }
+.wside small { font-family: var(--f-pixel); font-size: .72rem; color: var(--muted); line-height: 1.2; }
+.bigeq .wside small { font-size: .42em; }
+.wside + .ar, .wside + .arrow { align-self: flex-start; margin-top: .35em; }   /* 入力中の分数は大きめに */
+.tut-tbl tr.focus td { background: var(--sel); }
+.tut-tbl .pill:not(.ok):not(.ng) { background: var(--off); color: var(--muted); }
 .fu-note { color: var(--muted); margin-left: 6px; font-size: .8em; }
 
 /* 付せん（博士の試薬棚と同じ形） */
@@ -295,6 +392,8 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
 #bigEq.bigeq { display: none; }
 @media (min-width: 900px) and (min-height: 540px) { #bigEq.bigeq:not([hidden]) { display: flex; } }
 @media (max-width: 899px) {
+
+  #tutEq { position: sticky; top: calc(env(safe-area-inset-top, 0px) + (100vw - 38px) / 2 + 12px); z-index: 5; }   /* 講義の反応式を、ドット絵のすぐ下に固定 */
   html { scroll-padding-top: calc(50vw + 24px); }
   .stage-col { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 6; background: var(--page); padding-block: 6px 4px; margin-top: -6px; }
   body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--page); }
@@ -317,7 +416,7 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
       <div class="talk left" id="talk" hidden><div class="bubble px"><span class="who" id="who">博士</span><span id="line"></span></div></div>
       <div class="overlay" id="titleScreen">
         <p class="big">博士の係数ラボ</p>
-        <p class="intro"><span>係数モード：係数を正しく合わせて、</span><span><b>原子カウンター</b>の両側をぴたりとそろえよう。</span><br><span>量的関係モード：係数の比から、</span><span>物質量・質量・個数・気体の体積を求めよう。</span><br><span>まちがえると、ライフが減るぞ。</span></p>
+        <p class="intro"><span>係数モード：係数を正しく合わせて、</span><span>化学反応式を完成させよう。</span><br><span>量的関係モード：係数の比から、</span><span>物質量・質量・個数・気体の体積を求めよう。</span><br><span>まちがえると、ライフが減るぞ。</span></p>
       </div>
       <div class="overlay" id="endScreen" hidden>
         <p class="big" id="endBig"></p>
@@ -344,10 +443,12 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
     <section class="panel px" id="menu">
       <div class="lp-tools"><button class="linkbtn" id="listBtn" type="button">📓 化学反応一覧 ▶</button><button class="linkbtn" id="bmListBtn" type="button"><i class="fu" aria-hidden="true"></i>付せん一覧 ▶</button></div>
       <h2>モード</h2>
-      <div class="opts c2 center" id="modeOpts">
+      <div class="opts c3 center" id="modeOpts">
+        <button class="opt px" type="button" id="mode-tut" data-v="tut"><b>講義</b></button>
         <button class="opt px" type="button" id="mode-coef" data-v="coef"><b>係数</b></button>
         <button class="opt px" type="button" id="mode-qty" data-v="qty"><b>量的関係</b></button>
       </div>
+      <div id="normalSec">
       <div id="xsSec" hidden>
       <h2>過不足</h2>
       <div class="opts c2 center" id="xsOpts">
@@ -381,6 +482,7 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
         <button class="opt px" type="button" id="life-3" data-v="3"><b><span style="color:var(--ng)">♥</span> 3</b></button>
         <button class="opt px" type="button" id="life-5" data-v="5"><b><span style="color:var(--ng)">♥</span> 5</b></button>
         <button class="opt px" type="button" id="life-7" data-v="7"><b><span style="color:var(--ng)">♥</span> 7</b></button>
+      </div>
       </div>
       <p class="note" id="poolNote"></p>
       <p class="keys-help">メニューと一覧は <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> で選んで <kbd>Enter</kbd> で決定。問題では：<kbd>←</kbd><kbd>→</kbd> 物質やボタンを選ぶ　<kbd>↑</kbd><kbd>↓</kbd> 係数を変える　<kbd>Enter</kbd> 反応させる（反応のあとは つぎの問題へ）　<kbd>Esc</kbd> やめる</p>
@@ -457,6 +559,18 @@ td.n { font-family: var(--f-pixel); font-size: 1.05rem; }
         <p class="keys-help">キーボード：数字・+ − * / ( )、<kbd>E</kbd> 10ⁿ、<kbd>A</kbd> 6.0×10²³、<kbd>V</kbd> 22.4 をそのまま入力できる。<kbd>←</kbd><kbd>→</kbd> カーソル移動、<kbd>Backspace</kbd> 1文字消す、<kbd>Esc</kbd> すべて消す、<kbd>Enter</kbd> 答え合わせ・つぎへ。</p>
       </div>
       <div class="row-end" id="askRow"><button class="btn ghost small px" id="askBtn" type="button">博士に解答を聞く</button></div>
+    </section>
+
+    <!-- 講義 -->
+    <section class="panel px" id="tutPanel" hidden>
+      <div class="qhead"><div><div class="qno" id="tutNo"></div><div class="qname" id="tutName"></div><p class="tut-desc" id="tutDesc"></p></div><button class="btn ghost small px" type="button" id="tutBack">◀ もどる</button></div>
+      <div class="tut-eq px" id="tutEq" aria-label="反応式"></div>
+      <div id="tutTray" hidden></div>
+      <div class="tut-step" id="tutStep"></div>
+      <div id="tutInput"></div>
+      <p class="msg" id="tutMsg" aria-live="polite"></p>
+      <div class="tut-tblbox" id="tutTblBox"><h2 id="tutTblH">原子の数</h2>
+      <div class="tbl-wrap tut-tbl" id="tutTable"></div></div>
     </section>
 
     <!-- ふりかえり -->
@@ -551,6 +665,7 @@ const PROBLEMS = [
     P_("酸化鉄(III)の還元（溶鉱炉）", ["Fe2O3", "CO"], ["Fe", "CO2"], [1, 3, 2, 3]),
     P_("四酸化三鉄の還元", ["Fe3O4", "CO"], ["Fe", "CO2"], [1, 4, 3, 4]),
     P_("二酸化ケイ素と水酸化ナトリウム", ["SiO2", "NaOH"], ["Na2SiO3", "H2O"], [1, 2, 1, 1]),
+    P_("リン酸カルシウムと硫酸", ["Ca3(PO4)2", "H2SO4"], ["CaSO4", "H3PO4"], [1, 3, 3, 2]),
   ],
   [ // 上級
     P_("ブタンの燃焼", ["C4H10", "O2"], ["CO2", "H2O"], [2, 13, 8, 10]),
@@ -576,7 +691,6 @@ const PROBLEMS = [
     P_("二クロム酸カリウムと硫酸鉄(II)", ["K2Cr2O7", "FeSO4", "H2SO4"], ["K2SO4", "Cr2(SO4)3", "Fe2(SO4)3", "H2O"], [1, 6, 7, 1, 1, 3, 7]),
     P_("ヨウ化カリウムと過酸化水素", ["KI", "H2O2", "H2SO4"], ["K2SO4", "I2", "H2O"], [2, 1, 1, 1, 1, 2]),
     P_("チオ硫酸ナトリウムとヨウ素（ヨウ素滴定）", ["Na2S2O3", "I2"], ["Na2S4O6", "NaI"], [2, 1, 1, 2]),
-    P_("リン酸カルシウムと硫酸", ["Ca3(PO4)2", "H2SO4"], ["CaSO4", "H3PO4"], [1, 3, 3, 2]),
     P_("二酸化ケイ素とフッ化水素酸", ["SiO2", "HF"], ["H2SiF6", "H2O"], [1, 6, 1, 2]),
   ],
 ];
@@ -668,10 +782,10 @@ const KNOCK_ADD = [
   { n: 61, lv: 0, ion: false, name: "酸化亜鉛と希硫酸", L: ["ZnO","H2SO4"], R: ["ZnSO4","H2O"], a: [1,1,1,1] },
   { n: 63, lv: 1, ion: false, name: "リンの燃焼", L: ["P","O2"], R: ["P4O10"], a: [4,5,1] },
   { n: 64, lv: 1, ion: false, name: "十酸化四リンと水", L: ["P4O10","H2O"], R: ["H3PO4"], a: [1,6,4] },
-  { n: 65, lv: 0, ion: false, name: "リン酸カルシウムと硫酸（過リン酸石灰）", L: ["Ca3(PO4)2","H2SO4"], R: ["Ca(H2PO4)2","CaSO4"], a: [1,2,1,2] },
-  { n: 66, lv: 0, ion: false, name: "二酸化ケイ素とフッ化水素", L: ["SiO2","HF"], R: ["SiF4","H2O"], a: [1,4,1,2] },
-  { n: 67, lv: 0, ion: false, name: "二酸化ケイ素の炭素による還元", L: ["SiO2","C"], R: ["Si","CO"], a: [1,2,1,2] },
-  { n: 70, lv: 0, ion: false, name: "亜硝酸アンモニウムの分解", L: ["NH4NO2"], R: ["N2","H2O"], a: [1,1,2] },
+  { n: 65, lv: 1, ion: false, name: "リン酸カルシウムと硫酸（過リン酸石灰）", L: ["Ca3(PO4)2","H2SO4"], R: ["Ca(H2PO4)2","CaSO4"], a: [1,2,1,2] },
+  { n: 66, lv: 1, ion: false, name: "二酸化ケイ素とフッ化水素", L: ["SiO2","HF"], R: ["SiF4","H2O"], a: [1,4,1,2] },
+  { n: 67, lv: 1, ion: false, name: "二酸化ケイ素の炭素による還元", L: ["SiO2","C"], R: ["Si","CO"], a: [1,2,1,2] },
+  { n: 70, lv: 1, ion: false, name: "亜硝酸アンモニウムの分解", L: ["NH4NO2"], R: ["N2","H2O"], a: [1,1,2] },
   { n: 71, lv: 0, ion: true, name: "塩化銀の沈殿", L: ["Ag^+","Cl^-"], R: ["AgCl"], a: [1,1,1] },
   { n: 73, lv: 0, ion: true, name: "水素イオンと硫化物イオン", L: ["H^+","S^2-"], R: ["H2S"], a: [2,1,1] },
   { n: 74, lv: 0, ion: true, name: "硫酸カルシウムの沈殿", L: ["Ca^2+","SO4^2-"], R: ["CaSO4"], a: [1,1,1] },
@@ -902,7 +1016,8 @@ function drawTray(c, tray, side) {
       P(c, x, y, wd, 1, col.c); P(c, x, y + 1, wd, 1, "rgba(0,0,0,.5)");
     }
     P(c, x, TRAY_BOT + 1, 5, 2, col.c);                                         // 元素の色見本
-    P(c, x, TRAY_BOT + 4, 5, 1, col.L === col.R ? "#6fe06a" : "#ff5060");       // そろっている列は緑、ちがう列は赤
+    P(c, x, TRAY_BOT + 4, 5, 1, col.L === col.R ? "#6fe06a" : "#ff5060");
+    if (scene.focusEl === col.e) { const f = "#ffd23f"; P(c, x - 1, TRAY_TOP - 3, 7, 1, f); P(c, x - 1, TRAY_BOT + 6, 7, 1, f); P(c, x - 1, TRAY_TOP - 3, 1, TRAY_BOT - TRAY_TOP + 10, f); P(c, x + 5, TRAY_TOP - 3, 1, TRAY_BOT - TRAY_TOP + 10, f); }       // そろっている列は緑、ちがう列は赤
   });
 }
 // 量的関係モード：換算パイプライン装置
@@ -1074,7 +1189,7 @@ const S = {
 if (![0, 1, 2, "bm"].includes(S.lv)) S.lv = 0;
 if (![5, 10, 20, "all"].includes(S.cnt)) S.cnt = 10;
 if (![3, 5, 7].includes(S.lifeSel)) S.lifeSel = 5;
-if (!["coef", "qty"].includes(S.mode)) S.mode = "coef";
+if (!["coef", "qty", "tut"].includes(S.mode)) S.mode = "coef";
 const best = (() => { const v = store.get("keisu.best", {}); return v && typeof v === "object" ? v : {}; })();
 
 const cur = () => S.set[S.idx];
@@ -1105,11 +1220,11 @@ const cntN = () => S.cnt === "all" ? pool().length : Math.min(S.cnt, pool().leng
 const keyOf = lv => S.mode === "qty" ? `q${S.xs ? "x" : ""}-${lv}-${S.cnt}` : `${lv}-${S.cnt}${S.ion ? "-ion" : ""}`;
 const total = () => S.res.reduce((s, r) => s + (r && r.stars || 0), 0);
 
-function show(id) { ["menu", "gamePanel", "reviewPanel"].forEach(k => $(k).hidden = k !== id); }
+function show(id) { ["menu", "gamePanel", "reviewPanel", "tutPanel"].forEach(k => $(k).hidden = k !== id); }
 function press(group, v) { [...$(group).children].forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(v)))); }
 
 function renderMenu() {
-  press("modeOpts", S.mode); $("ionSec").hidden = S.mode === "qty"; $("xsSec").hidden = S.mode !== "qty"; press("xsOpts", S.xs ? 1 : 0); press("lvOpts", S.lv); press("cntOpts", S.cnt); press("ionOpts", S.ion ? 1 : 0); press("lifeOpts", S.lifeSel);
+  press("modeOpts", S.mode); $("normalSec").hidden = S.mode === "tut"; $("ionSec").hidden = S.mode === "qty"; $("xsSec").hidden = S.mode !== "qty"; press("xsOpts", S.xs ? 1 : 0); press("lvOpts", S.lv); press("cntOpts", S.cnt); press("ionOpts", S.ion ? 1 : 0); press("lifeOpts", S.lifeSel);
   document.querySelectorAll("[data-best]").forEach(el => { const v = el.dataset.best, b = best[keyOf(/^\d$/.test(v) ? +v : v)]; el.textContent = b != null ? `最高 ★${b}` : ""; });
   $("cnt-bm").textContent = bm.size ? `${bm.size} 問（レベル・イオン反応式の設定に関係なく出題）` : "まだ付せんをはった反応がありません";
   $("lv-bm").disabled = !bm.size;
@@ -1120,9 +1235,12 @@ function renderMenu() {
   else if (S.lv === "bm") $("poolNote").textContent = `付せんをはった反応は ${n} 問。${tail}`;
   else { const ni = S.mode === "qty" ? "（量的関係モードでは、イオン反応式は出題しません）" : S.ion ? `（うちイオン反応式 ${ION_PROBLEMS[S.lv].length} 問）` : ""; $("poolNote").textContent = `${LV_NAME[S.lv]}は全 ${n} 問${ni}。${tail}`; }
   $("startBtn").disabled = !n;
+  if (S.mode === "tut") { $("poolNote").textContent = "係数の決め方を、博士と一緒に 1 段ずつ練習します（全 4 問・ライフなし）。"; $("startBtn").disabled = false; }
 }
 function toMenu() {
+  { const be = $("bigEq"); if (be) { be.hidden = true; be.classList.remove("tut"); } }
   if (S.step === "game") recordCur();
+  $("life").hidden = false; $("score").hidden = false; scene.focusEl = null;
   $("bigEq").hidden = true;
   S.step = "menu"; show("menu"); $("meta").hidden = true;
   $("titleScreen").hidden = false; $("endScreen").hidden = true; $("talk").hidden = true;
@@ -1137,6 +1255,7 @@ function renderLife(hurt) {
   if (hurt) { el.classList.remove("hurt"); void el.offsetWidth; el.classList.add("hurt"); }
 }
 function start() {
+  if (S.mode === "tut") return tutStart();
   S.set = shuffle(pool()).slice(0, cntN());
   S.res = S.set.map(() => null);
   S.maxLife = S.lifeSel; S.life = S.maxLife;
@@ -1217,12 +1336,12 @@ function updateScene() {
 
 function renderBigEq(p, lock) {
   const auto = S.res[S.idx] && S.res[S.idx].auto;
-  const bt = (f, j) => `<span class="bterm${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bst">
+  const bt = (f, j) => `<span class="bterm col${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bline"><span class="bst">
       <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-label="係数を増やす" ${S.coefs[j] >= MAX || lock ? "disabled" : ""}>△</button>
       <span class="c${auto ? " auto" : S.coefs[j] === 1 ? " one" : ""}">${S.coefs[j]}</span>
       <button type="button" tabindex="-1" data-j="${j}" data-d="-1" aria-label="係数を減らす" ${S.coefs[j] <= MIN || lock ? "disabled" : ""}>▽</button>
-    </span>${fmt(f)}</span>`;
-  $("bigEq").innerHTML = p.L.map((f, j) => bt(f, j)).join('<span class="ar">+</span>') + '<span class="ar">⟶</span>' + p.R.map((f, k) => bt(f, k + p.L.length)).join('<span class="ar">+</span>');
+    </span>${fmt(f)}</span>${tutAtoms(f, S.coefs[j], false)}</span>`;
+  $("bigEq").innerHTML = p.L.map((f, j) => bt(f, j)).join('<span class="ar">+</span>') + '<span class="ar">⟶</span>' + p.R.map((f, k) => bt(f, k + p.L.length)).join('<span class="ar">+</span>') + atomNote(p);
   $("bigEq").classList.toggle("ok", S.solved); $("bigEq").hidden = false;
 }
 function renderEquation() {
@@ -2028,6 +2147,391 @@ function applyModeUI() {
   $("bmBtn").hidden = q;   // 量的関係モードでは付せんのボタンを出さない
 }
 
+// =========================================================
+// 講義：係数を順に決める手順を、博士と一緒に 1 段ずつ進める（ライフなし）
+// 1・2 問目：原子の数を答えると、ゲームが係数（分数も）を出す ／ 3・4 問目：分数もふくめて係数を自分で入れる
+// =========================================================
+const TF = fmt;
+const TUT = [
+  { name: "メタンの燃焼", L: ["CH4", "O2"], R: ["CO2", "H2O"], a: [1, 2, 1, 2], style: "B", intOnly: true, steps: [   // 分数が出ないので、係数は整数で選ぶ
+    { t: "pick", ans: 0, title: "係数を 1 とおく物質を選ぶ", text: `まず、<strong class="tq">いちばん多くの原子でできている物質を選んで、その係数を 1 とおく</strong>のじゃ。`, hint: `原子の数は、${TF("CH4")} が 5 個、${TF("O2")} が 2 個、${TF("CO2")} が 3 個、${TF("H2O")} が 3 個じゃ。` },
+    { t: "count", target: 2, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CH4")}（係数 1）に C は 1 個。右辺で C をふくむのは ${TF("CO2")} だけじゃ。右辺に C は何個必要かな？`, hint: `左辺の C は 1 × 1 ＝ 1 個。右辺も同じ数にするのじゃ。`, after: `${TF("CO2")} 1 個に C は 1 個なので、${TF("CO2")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
+    { t: "count", target: 3, el: "H", ans: 4, per: 2, title: "H の数をそろえる", text: `${TF("CH4")} に H は 4 個。右辺で H をふくむのは ${TF("H2O")} だけじゃ。右辺に H は何個必要かな？`, hint: `左辺の H は 1 × 4 ＝ 4 個じゃ。`, after: `${TF("H2O")} 1 個に H は 2 個なので、${TF("H2O")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
+    { t: "count", target: 1, el: "O", ans: 4, per: 2, title: "O の数をそろえる", text: `最後は O じゃ。右辺の O を数えて、同じ数の O を左辺の ${TF("O2")} でまかなおう。左辺に O は何個必要かな？`, hint: `右辺の O は、${TF("CO2")} 1 × 2 ＋ ${TF("H2O")} 2 × 1 ＝ 4 個じゃ。`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
+  ], done: "分数が出なかったので、これで完成じゃ！ 係数は 1 も書かずに省略するぞ。" },
+  { name: "一酸化炭素の燃焼", L: ["CO", "O2"], R: ["CO2"], a: [2, 1, 2], style: "B", steps: [
+    { t: "pick", ans: 2, title: "係数を 1 とおく物質を選ぶ", text: `<strong class="tq">いちばん多くの原子でできている物質を選んで、その係数を 1 とおく</strong>のじゃ。`, hint: `原子の数は、${TF("CO")} が 2 個、${TF("O2")} が 2 個、${TF("CO2")} が 3 個じゃ。` },
+    { t: "count", target: 0, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CO2")}（係数 1）に C は 1 個。左辺で C をふくむのは ${TF("CO")} だけじゃ。左辺に C は何個必要かな？`, hint: `右辺の C は 1 × 1 ＝ 1 個じゃ。`, after: `${TF("CO")} 1 個に C は 1 個なので、${TF("CO")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
+    { t: "count", target: 1, el: "O", ans: 1, per: 2, title: "O の数をそろえる", text: `右辺の O は ${TF("CO2")} に 2 個。左辺では ${TF("CO")} がすでに O を 1 個もっておる。${TF("O2")} から O は何個必要かな？`, note: `左辺の O：${TF("CO")} の 1 個 ＋ ${TF("O2")} から ？ 個 ＝ 右辺の O 2 個。この ？ に入る数を答えよう。`, hint: `1 ＋ ？ ＝ 2 の ？ に入る数じゃ。右辺の O 2 個 − ${TF("CO")} の O 1 個 ＝ ？`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 1 ÷ 2 ＝ 1/2 じゃ。分数になったのう。` },
+    { t: "double", title: "分母をはらう", text: `係数に分数 1/2 がある。係数は整数で書くから、全体を 2 倍するのじゃ。` },
+  ], done: "全体を 2 倍して、整数の係数になった。これで完成じゃ！" },
+  { name: "エタンの燃焼", L: ["C2H6", "O2"], R: ["CO2", "H2O"], a: [2, 7, 4, 6], style: "A", steps: [
+    { t: "pick", ans: 0, title: "係数を 1 とおく物質を選ぶ", text: `今度は係数を自分で決めてみよう。まず、<strong class="tq">いちばん多くの原子でできている物質の係数を 1 とおく</strong>のじゃ。`, hint: `原子の数は、${TF("C2H6")} が 8 個、${TF("O2")} が 2 個、${TF("CO2")} が 3 個、${TF("H2O")} が 3 個じゃ。` },
+    { t: "coef", target: 2, el: "C", ans: 2, title: "C の数をそろえる", text: `${TF("C2H6")}（係数 1）に C は 2 個。${TF("CO2")} の係数はいくつにすればよいかな？`, hint: `${TF("CO2")} 1 個に C は 1 個。C 2 個には ${TF("CO2")} がいくつ必要じゃ？` },
+    { t: "coef", target: 3, el: "H", ans: 3, title: "H の数をそろえる", text: `${TF("C2H6")} に H は 6 個。${TF("H2O")} の係数はいくつかな？`, hint: `${TF("H2O")} 1 個に H は 2 個。6 ÷ 2 ＝ ？` },
+    { t: "coef", target: 1, el: "O", ans: 3.5, title: "O の数をそろえる", text: `右辺の O を数えて、${TF("O2")} の係数を決めよう。分数になってもよいぞ（△▽ で 1/2 ずつ変わる）。`, hint: `右辺の O は、${TF("CO2")} 2 × 2 ＋ ${TF("H2O")} 3 × 1 ＝ 7 個。${TF("O2")} 1 個に O は 2 個じゃから、7 ÷ 2 ＝ ？` },
+    { t: "double", title: "分母をはらう", text: `係数に分数 7/2 がある。全体を 2 倍して、整数にするのじゃ。` },
+  ], done: "全体を 2 倍して、2、7、4、6 になった。見事じゃ！" },
+  { name: "亜鉛と銀イオン（イオン反応式）", L: ["Zn", "Ag^+"], R: ["Zn^2+", "Ag"], a: [1, 2, 1, 2], style: "A", intOnly: true, steps: [   // 電荷の＋は分数にできないので、係数は整数で選ぶ
+    { t: "pick", ans: 0, title: "係数を 1 とおく物質を選ぶ", text: `イオン反応式じゃ。どれも原子 1 個じゃから、イオンになる金属の単体から決めるとよい。<strong class="tq">左辺の金属の単体を選んで、係数を 1 とおこう。</strong>`, hint: `金属の単体は ${TF("Zn")} と ${TF("Ag")}。左辺にあるのは ${TF("Zn")} じゃ。` },
+    { t: "coef", target: 2, el: "Zn", ans: 1, title: "Zn の数をそろえる", text: `左辺の Zn は 1 個。${TF("Zn^2+")} の係数はいくつかな？`, hint: `${TF("Zn^2+")} 1 個に Zn は 1 個じゃ。` },
+    { t: "coef", target: 1, el: CHARGE, ans: 2, title: "電荷の合計をそろえる", text: `つぎは電荷じゃ。右辺の電荷の合計は ${TF("Zn^2+")} 1 個で ＋2。左辺の電荷も ＋2 にするには、${TF("Ag^+")} の係数はいくつかな？`, hint: `${TF("Ag^+")} 1 個の電荷は ＋1。＋2 にするには、いくつ必要じゃ？` },
+    { t: "coef", target: 3, el: "Ag", ans: 2, title: "Ag の数をそろえる", text: `最後は Ag の原子の数じゃ。左辺の Ag は ${TF("Ag^+")} 2 個ぶんで 2 個。右辺の ${TF("Ag")} の係数はいくつかな？`, hint: `${TF("Ag")} 1 個に Ag は 1 個じゃ。` },
+  ], done: "原子の数も、電荷の合計もそろった。イオン反応式の完成じゃ！" },
+];
+TUT.forEach(p => {
+  const sp = p.L.concat(p.R);
+  p.steps = p.steps.flatMap(st => st.t !== "count" ? [st] : [st, { t: "coef", target: st.target, el: st.el, ans: st.ans / st.per, after: st.after,
+    title: `${TF(sp[st.target])} の係数を決める`,
+    text: `${st.el} は ${st.ans} 個必要じゃ。${TF(sp[st.target])} 1 個に ${st.el} は ${st.per} 個ふくまれる。${TF(sp[st.target])} の係数はいくつかな？${st.ans % st.per ? "（分数になってもよいぞ。△▽ で 1/2 ずつ変わる）" : ""}`,
+    hint: `必要な ${st.el} の数 ${st.ans} 個 ÷ ${TF(sp[st.target])} 1 個にふくまれる ${st.el} の数 ${st.per} 個 ＝ ？` }]);
+});
+// 係数を決める前に、反応物（左辺）と生成物（右辺）の化学式をわくに入れる段
+const TUT_W = [
+  { text: `<strong class="tq">メタン ${TF("CH4")} が燃えると、空気中の酸素 ${TF("O2")} と反応して、二酸化炭素 ${TF("CO2")} と水 ${TF("H2O")} ができる。</strong>反応物（反応する物質）を左辺、生成物（できる物質）を右辺のわくに入れよう。反応物と生成物は、それぞれどれかな？`,
+    hint: `反応物はメタン ${TF("CH4")} と酸素 ${TF("O2")}、生成物は二酸化炭素 ${TF("CO2")} と水 ${TF("H2O")} じゃ。`, dummy: ["CO", "H2", "O3"],
+    why: { CO: `${TF("CO")} は一酸化炭素じゃ。二酸化炭素は ${TF("CO2")}。`, H2: `${TF("H2")} は水素じゃ。水は ${TF("H2O")}。`, O3: `${TF("O3")} はオゾンじゃ。酸素は ${TF("O2")}。` } },
+  { text: `<strong class="tq">一酸化炭素 ${TF("CO")} が燃えると、酸素 ${TF("O2")} と反応して二酸化炭素 ${TF("CO2")} ができる。</strong>反応物を左辺、生成物を右辺のわくに入れよう。反応物と生成物は、それぞれどれかな？`,
+    hint: `反応物は一酸化炭素 ${TF("CO")} と酸素 ${TF("O2")}、生成物は二酸化炭素 ${TF("CO2")} じゃ。`, dummy: ["C", "O3", "H2O"],
+    why: { C: `${TF("C")} は炭素じゃ。一酸化炭素は ${TF("CO")}。`, O3: `${TF("O3")} はオゾンじゃ。酸素は ${TF("O2")}。`, H2O: `${TF("H2O")} は水じゃ。一酸化炭素には H がないので、水はできないぞ。` } },
+  { text: `<strong class="tq">エタン ${TF("C2H6")} が燃えると、酸素 ${TF("O2")} と反応して、二酸化炭素 ${TF("CO2")} と水 ${TF("H2O")} ができる。</strong>反応物を左辺、生成物を右辺のわくに入れよう。反応物と生成物は、それぞれどれかな？`,
+    hint: `エタンは炭素 2 個の炭化水素で ${TF("C2H6")}。反応物は ${TF("C2H6")} と ${TF("O2")}、生成物は ${TF("CO2")} と ${TF("H2O")} じゃ。`, dummy: ["CH4", "C2H4", "CO"],
+    why: { CH4: `${TF("CH4")} はメタンじゃ。エタンは ${TF("C2H6")}。`, C2H4: `${TF("C2H4")} はエチレンじゃ。エタンは ${TF("C2H6")}。`, CO: `${TF("CO")} は一酸化炭素じゃ。二酸化炭素は ${TF("CO2")}。` } },
+  { text: `<strong class="tq">亜鉛 ${TF("Zn")} を銀イオン ${TF("Ag^+")} の水溶液に入れると、亜鉛イオン ${TF("Zn^2+")} になって溶け出し、銀 ${TF("Ag")} が出てくる。</strong>反応物を左辺、生成物を右辺のわくに入れよう。反応物と生成物は、それぞれどれかな？`,
+    hint: `反応物は亜鉛 ${TF("Zn")} と銀イオン ${TF("Ag^+")}、生成物は亜鉛イオン ${TF("Zn^2+")} と銀 ${TF("Ag")} じゃ。`, dummy: ["Zn^+"],
+    why: { "Zn^+": `亜鉛イオンは 2 価の ${TF("Zn^2+")} じゃ。` } },
+];
+TUT.forEach((p, i) => {   // 反応のようすの文（<strong class="tq">…</strong>）は、反応の名前の下に出す
+  const w = { ...TUT_W[i] }, m = w.text.match(/<strong class="tq">([\s\S]*?)<\/strong>/);
+  p.desc = m ? m[1] : ""; if (m) w.text = w.text.replace(m[0], "");
+  p.steps.unshift({ t: "write", title: "反応物と生成物を書く", noEmph: true, note: "タイルをわくへドラッグするか、タイルを押して入れよう。わくを押す（Enter）たびに、候補が順に入る。", ...w });
+});
+// 博士のせりふ（反応のようすの文は長くなるので、せりふには入れない）
+const tsay = () => tstep().text;
+TUT.forEach((p, i) => { p.id = "tut-" + i; p.lv = 0; p.ion = p.L.concat(p.R).some(f => f.includes("^")); });
+const fracHtml = v => Number.isInteger(v) ? String(v) : `<span class="frac"><span>${v * 2}</span><span>2</span></span>`;
+// 説明文のうち、最後の質問の文（「？」で終わる文）を太字・マーカーで目立たせる
+function emphQ(t) { if (t.includes('class="tq"')) return t;   // 強調する所を文の中で決めているときはそのまま
+  const m = [...t.matchAll(/[^。]*？/g)]; if (!m.length) return t; const x = m[m.length - 1];
+  return t.slice(0, x.index) + `<strong class="tq">${x[0]}</strong>` + t.slice(x.index + x[0].length); }
+const tcur = () => TUT[S.tut.i], tstep = () => tcur().steps[S.tut.k];
+function tutStart() {
+  S.tut = { i: 0, k: 0 }; S.set = TUT; S.res = TUT.map(() => null);
+  $("titleScreen").hidden = true; $("endScreen").hidden = true; $("meta").hidden = false;
+  $("life").hidden = true; $("score").hidden = true; $("bmBtn").hidden = true;
+  { const be = $("bigEq"); if (be) be.hidden = true; }
+  S.step = "tut"; show("tutPanel"); scene.active = true; scene.qty = null;
+  tutLoad(0);
+}
+function tutLoad(i) {
+  S.tut = { i, k: 0, coefs: tcur().L.concat(tcur().R).map(() => null), val: 1, miss: 0, done: false, hist: [] };
+  { const p = tcur(), sp = p.L.concat(p.R), wst = p.steps.find(x => x.t === "write");
+    S.tut.w = { tiles: shuffle(sp.concat(wst ? wst.dummy : [])), slots: sp.map(() => null), active: 0, marks: null }; }
+  S.idx = i; S.solved = false; S.shown = false; scene.fx = null; scene.lamp = "off";
+  { const sd = $("tutPanel").closest(".side"); if (sd) sd.scrollTop = 0; }
+  window.scrollTo({ top: 0, behavior: "auto" });
+  tutRender();
+  say("doc", i === 0 ? "講義をはじめるぞい。係数の決め方を、1 段ずつ一緒にやってみよう。" + tsay() : `第${i + 1}問は<b>${tcur().name}</b>じゃ。` + tsay());
+  tutFocus();
+}
+function tutCounts() {   // 決まった係数だけで数える。まだ決まっていない物質があれば「？」
+  const p = tcur(), sp = p.L.concat(p.R), els = [], L = {}, R = {}, uL = {}, uR = {};
+  sp.forEach((f, j) => {
+    const c = parse(f), left = j < p.L.length, v = S.tut.coefs[j];
+    for (const e in c) {
+      if (!els.includes(e)) els.push(e);
+      if (v == null) (left ? uL : uR)[e] = true;
+      else (left ? L : R)[e] = ((left ? L : R)[e] || 0) + c[e] * v;
+    }
+  });
+  if (els.includes(CHARGE)) els.push(els.splice(els.indexOf(CHARGE), 1)[0]);
+  return { els, L, R, uL, uR };
+}
+function tutRender() {
+  const p = tcur(), st = S.tut.done ? null : tstep(), sp = p.L.concat(p.R), n = TUT.length;
+  $("qnum").textContent = `講義 ${S.tut.i + 1} / ${n}`;
+  $("tutNo").textContent = `講義 ${S.tut.i + 1} / ${n}　${p.style === "B" ? "原子の数 → 係数の順に答えよう" : "係数を自分で決めよう"}${p.ion ? "・イオン反応式" : ""}`;
+  $("tutName").textContent = p.name;
+  $("tutDesc").innerHTML = p.desc ? `<strong class="tq">${p.desc}</strong>` : ""; $("tutDesc").hidden = !p.desc || !st || st.t !== "write";   // 反応のようすの文は、書く段のときだけ
+  $("tutBack").disabled = !S.tut.hist.length;
+  // 反応式：決まった係数／？
+  // 係数を決める段では、「？」のところに △▽ で選んでいる値をそのまま表示する。atoms＝true なら、物質の下に原子の□を並べる
+  const term = (f, j, atoms) => { const v = S.tut.coefs[j], on = st && st.target === j, pend = on && st.t === "coef" && v == null, val = pend ? S.tut.val : v;
+    return `<span class="tterm${on ? " on" : ""}${atoms ? " col" : ""}"><span class="tline"><span class="tc${pend ? " pend" : v == null ? " q" : ""}">${val == null ? "？" : fracHtml(val)}</span>${fmt(f)}</span>${atoms ? tutAtoms(f, val, pend) : ""}</span>`; };
+  const eqOf = (atoms, op, ar) => p.L.map((f, j) => term(f, j, atoms)).join(op) + ar + p.R.map((f, k) => term(f, k + p.L.length, atoms)).join(op);
+  // ドット絵の下（横に広い画面）に大きく表示。出せない画面（スマホなど）は、パネルの反応式の下に原子の□を並べる
+  const be = $("bigEq"); let bigShown = false;
+  const writing = st && st.t === "write";
+  if (be) { be.innerHTML = writing ? wEq(true) : eqOf(true, '<span class="ar">+</span>', '<span class="ar">⟶</span>') + atomNote(p); be.classList.add("tut"); be.classList.toggle("ok", S.tut.done); be.hidden = false; bigShown = getComputedStyle(be).display !== "none"; }
+  $("tutEq").innerHTML = writing ? wEq(false) : eqOf(!bigShown, '<span class="op">+</span>', '<span class="arrow">⟶</span>');
+  $("tutEq").classList.toggle("ok", S.tut.done);
+  // 段の説明と入力
+  const steps = p.steps.length;
+  if (S.tut.done) {
+    $("tutStep").innerHTML = `<p class="tut-h">完成！</p><p>${p.done}</p>`;
+    $("tutInput").innerHTML = `<div class="row-end"><button class="btn px" type="button" id="tutNext">${S.tut.i + 1 < n ? "つぎの講義へ ▶" : "講義を終える ▶"}</button></div>`;
+  } else {
+    $("tutStep").innerHTML = `<p class="tut-h">段 ${S.tut.k + 1} / ${steps}：${st.title}</p><p>${st.noEmph ? st.text : emphQ(st.text)}</p>${st.note ? `<p class="tnote">${st.note}</p>` : ""}`;
+    if (st.t === "pick") $("tutInput").innerHTML = `<div class="tut-picks">${sp.map((f, j) => `<button class="opt px" type="button" data-pick="${j}"><b>${fmt(f)}</b></button>`).join("")}</div>`;
+    else if (st.t === "write") { const w = S.tut.w;
+      $("tutInput").innerHTML = "";
+      $("tutTray").innerHTML = `<div class="wtray">${w.tiles.map((t, i) => { const u = w.slots.includes(i); return `<button class="wtile px${u ? " used" : ""}" type="button" data-wtile="${i}"${u ? " disabled" : ""} aria-label="${t.replace("^", "")} のタイル">${fmt(t)}</button>`; }).join("")}</div>
+        <div class="row-end"><button class="btn px" type="button" id="tutWOk"${w.slots.some(v => v == null) ? " disabled" : ""}>決定</button></div>`; }
+    else if (st.t === "double") $("tutInput").innerHTML = `<div class="row-end"><button class="btn px" type="button" id="tutDouble">全体を 2 倍する</button></div>`;
+    else {
+      const unit = st.t === "count" ? (st.el === CHARGE ? "" : " 個") : "";
+      const label = st.t === "count" ? `必要な ${st.el} の数` : `${fmt(sp[st.target])} の係数`;
+      $("tutInput").innerHTML = `<div class="tut-num"><span class="tut-lab">${label}</span>
+        <button class="tut-spin px" type="button" id="tutSpin" aria-label="${label.replace(/<[^>]*>/g, "")}（↑↓ で変える）"><span class="sp" data-step="1" aria-hidden="true">△</span><span class="tut-val" id="tutVal">${st.t === "coef" ? fracHtml(S.tut.val) : S.tut.val}${unit}</span><span class="sp" data-step="-1" aria-hidden="true">▽</span></button>
+        <button class="btn px" type="button" id="tutOk">決定</button></div>`;
+    }
+  }
+  // 原子の数の表
+  const { els, L, R, uL, uR } = tutCounts();
+  const v = (e, o, u) => (u[e] ? (o[e] ? `${e === CHARGE ? signed(o[e]) : o[e]} ＋ ？` : "？") : (e === CHARGE ? signed(o[e] || 0) : (o[e] || 0)));
+  $("tutTable").innerHTML = `<table><thead><tr><th style="text-align:left">原子</th><th>左辺</th><th>右辺</th><th>状態</th></tr></thead><tbody>${els.map(e => {
+    const unk = uL[e] || uR[e], ok = !unk && (L[e] || 0) === (R[e] || 0), focus = st && st.el === e;
+    const sw = e === CHARGE ? "" : `<i style="background:${elCol(e)}"></i>`;
+    return `<tr${focus ? ' class="focus"' : ""}><td class="el">${sw}${e}</td><td class="n">${v(e, L, uL)}</td><td class="n">${v(e, R, uR)}</td><td>${unk ? '<span class="pill">まだ</span>' : ok ? '<span class="pill ok">一致</span>' : '<span class="pill ng">ずれ</span>'}</td></tr>`;
+  }).join("")}</tbody></table>`;
+  $("tutTblBox").hidden = !!writing;
+  $("tutTray").hidden = !writing; if (!writing) $("tutTray").innerHTML = "";   // タイルのパネルは、反応式のすぐ下（段の説明の上）   // 書く段では、化学式がわかってしまうので表を出さない
+  const look = st && st.t === "count";
+  $("tutTblBox").classList.toggle("look", !!look);
+  $("tutTblH").innerHTML = look ? "原子の数 <span class=\"look-tag\">◀ この表で数えよう</span>" : "原子の数";
+  // ドット絵の原子カウンター：決まった係数だけで積み、いま合わせている元素の列を光らせる
+  S.coefs = S.tut.coefs.map(x => x == null ? 0 : x);
+  S.solved = S.tut.done; S.hint = true;
+  updateScene(); scene.hidden = false; scene.focusEl = st && st.el !== CHARGE ? st.el : null;
+  wRestore();
+}
+// ---- 反応物・生成物を書く段（わく＋タイル。ドラッグ／タップ／Enter で入れる） ----
+let wRefocus = null, wDrag = null, wDragMoved = false;
+function wEq(big) {
+  const p = tcur(), w = S.tut.w, nL = p.L.length;
+  const slot = j => { const ti = w.slots[j], mk = w.marks ? (w.marks[j] ? " ok" : " ng") : j === w.active ? " on" : "";
+    return `<button type="button" class="wslot${mk}" data-wslot="${j}"${big ? ' tabindex="-1"' : ""} aria-label="${j < nL ? "左辺（反応物）" : "右辺（生成物）"}のわく${ti == null ? "（から）" : "：" + w.tiles[ti].replace("^", "")}">${ti == null ? "&nbsp;" : fmt(w.tiles[ti])}</button>`; };
+  const op = big ? '<span class="ar">+</span>' : '<span class="op">+</span>', ar = big ? '<span class="ar">⟶</span>' : '<span class="arrow">⟶</span>';
+  const side = (html, lab) => `<span class="wside"><span class="wrow">${html}</span><small>${lab}</small></span>`;
+  return side(p.L.map((_, j) => slot(j)).join(op), "反応物（左辺）") + ar + side(p.R.map((_, k) => slot(k + nL)).join(op), "生成物（右辺）");
+}
+function wPlace(j, i) {
+  const w = S.tut.w; w.marks = null;
+  const old = w.slots.indexOf(i); if (old >= 0) w.slots[old] = null;
+  w.slots[j] = i;
+  const e = w.slots.findIndex(v => v == null); w.active = e >= 0 ? e : j;
+  tutRender();
+}
+// タイルを押す：選んでいるわくが空ならそこへ、うまっていれば空いているわくへ（全部うまっていれば選んでいるわくを入れかえる）
+function wTap(i) {
+  const w = S.tut.w;
+  let j = w.slots[w.active] == null ? w.active : w.slots.findIndex(v => v == null);
+  if (j < 0) j = w.active;
+  wRefocus = { tile: i }; wPlace(j, i);
+}
+// わくを押す（Enter）たびに、まだ使っていないタイルを順に入れる（最後の次は空にもどる）
+function wCycle(j) {
+  const w = S.tut.w; w.marks = null;
+  const cand = w.tiles.map((_, i) => i).filter(i => !w.slots.includes(i) || w.slots[j] === i);
+  const at = w.slots[j] == null ? -1 : cand.indexOf(w.slots[j]);
+  w.slots[j] = at + 1 < cand.length ? cand[at + 1] : null;
+  w.active = j; wRefocus = { slot: j }; tutRender();
+}
+function wRestore() {
+  const rf = wRefocus; wRefocus = null;
+  if (!rf) return;
+  {   // すぐに戻す（Enter を続けて押しても、カーソルが外れないように）
+    let el = null;
+    if (rf.slot != null) el = document.querySelector(`#tutEq [data-wslot="${rf.slot}"]`);
+    else {
+      const ts = [...document.querySelectorAll("#tutTray .wtile:not([disabled])")], ok = $("tutWOk");
+      el = (ok && !ok.disabled ? ok : null) || ts.find(t => +t.dataset.wtile > rf.tile) || ts[0];
+    }
+    if (el) el.focus({ preventScroll: true });
+  }
+}
+function wCheck() {
+  const p = tcur(), w = S.tut.w, st = tstep(), nL = p.L.length, sp = p.L.concat(p.R);
+  if (w.slots.some(v => v == null)) return;
+  const put = w.slots.map(i => w.tiles[i]);
+  const same = (a, b) => a.slice().sort().join("|") === b.slice().sort().join("|");
+  if (same(put.slice(0, nL), p.L) && same(put.slice(nL), p.R)) {
+    w.marks = put.map(() => true);
+    const order = put.every((f, j) => f === sp[j]);
+    tutSave();
+    $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = `正解！ 反応物は ${p.L.map(fmt).join("、")}、生成物は ${p.R.map(fmt).join("、")}。`;
+    return tutAdvance(order ? "よし、反応物と生成物がそろったのう。" : `よし、そろったのう。並べる順はどちらでもよいが、ここからは ${p.L.map(fmt).join(" ＋ ")} ⟶ ${p.R.map(fmt).join(" ＋ ")} の順で進めるぞ。`);
+  }
+  w.marks = put.map((f, j) => (j < nL ? p.L : p.R).includes(f));
+  const bad = put.find(f => !sp.includes(f)), side = put.find((f, j) => (j < nL) !== p.L.includes(f));
+  const msg = bad ? `${fmt(bad)} は、この反応には出てこないぞ。${(st.why || {})[bad] || ""}`
+    : `${fmt(side)} は${p.L.includes(side) ? "反応物なので左辺" : "生成物なので右辺"}じゃ。`;
+  const j = w.marks.indexOf(false); if (j >= 0) { w.active = j; wRefocus = { slot: j }; }
+  tutRender(); tutWrong(msg);
+}
+function wSlotNear(x, y) {   // ドラッグ中のタイルが重なっている（指先がのっている）わく
+  const g = wDrag.ghost.getBoundingClientRect(); let best = null, bestA = 0;
+  document.querySelectorAll("[data-wslot]").forEach(sl => {
+    const r = sl.getBoundingClientRect(); if (!r.width) return;
+    const w = Math.min(g.right, r.right) - Math.max(g.left, r.left), h = Math.min(g.bottom, r.bottom) - Math.max(g.top, r.top);
+    let a = w > 0 && h > 0 ? w * h : 0;
+    if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 6 && y <= r.bottom + 6) a += 1e6;
+    if (a > bestA) { bestA = a; best = sl; }
+  });
+  return best;
+}
+$("tutPanel").addEventListener("pointerdown", e => {
+  const t = e.target.closest(".wtile"); if (!t || t.disabled || e.button > 0 || S.step !== "tut") return;
+  wDrag = { i: +t.dataset.wtile, el: t, x0: e.clientX, y0: e.clientY, ghost: null, over: null }; wDragMoved = false;
+  try { t.setPointerCapture(e.pointerId); } catch {}
+});
+$("tutPanel").addEventListener("pointermove", e => {
+  if (!wDrag) return;
+  if (!wDrag.ghost) {
+    if (Math.hypot(e.clientX - wDrag.x0, e.clientY - wDrag.y0) < 6) return;
+    wDrag.ghost = wDrag.el.cloneNode(true); wDrag.ghost.classList.add("wdrag"); document.body.append(wDrag.ghost); wDrag.el.classList.add("used");
+  }
+  wDrag.ghost.style.left = e.clientX + "px"; wDrag.ghost.style.top = e.clientY + "px";
+  const sl = wSlotNear(e.clientX, e.clientY);
+  if (sl !== wDrag.over) { if (wDrag.over) wDrag.over.classList.remove("drop"); wDrag.over = sl; if (sl) sl.classList.add("drop"); }
+});
+function wEnd(e) {
+  if (!wDrag) return;
+  const d = wDrag; wDrag = null;
+  if (!d.ghost) return;   // 動かしていなければ、ふつうに押したことにする
+  wDragMoved = true; setTimeout(() => { wDragMoved = false; }, 0);
+  d.ghost.remove();
+  if (d.over) d.over.classList.remove("drop");
+  if (e.type === "pointerup" && d.over) { kb = false; wPlace(+d.over.dataset.wslot, d.i); } else tutRender();
+}
+$("tutPanel").addEventListener("pointerup", wEnd);
+$("tutPanel").addEventListener("pointercancel", wEnd);
+if ($("bigEq")) $("bigEq").addEventListener("click", e => {   // ドット絵の下の大きな反応式のわくも、押すと候補が順に入る
+  const ws = e.target.closest("[data-wslot]"); if (!ws || S.step !== "tut" || S.tut.done || tstep().t !== "write") return;
+  wCycle(+ws.dataset.wslot);
+});
+function tutFocus() {
+  if (!kb) return;
+  requestAnimationFrame(() => { const el = $("tutSpin") || document.querySelector("#tutEq .wslot") || document.querySelector("#tutInput button:not([disabled])"); if (el) { el.focus({ preventScroll: true }); reveal(el); } });   // 数を選ぶ段は △▽ のボタンに合わせる（↑↓ で数、Enter で決定）
+}
+function tutSave() { S.tut.hist.push({ k: S.tut.k, coefs: S.tut.coefs.slice(), done: S.tut.done }); }
+function tutBack() {
+  const h = S.tut.hist.pop(); if (!h) return;
+  S.tut.k = h.k; S.tut.coefs = h.coefs; S.tut.done = h.done; S.tut.val = 1;
+  S.res[S.tut.i] = null; scene.fx = null; scene.lamp = "off";
+  $("tutMsg").className = "msg"; $("tutMsg").innerHTML = "1 つ前の段にもどった。";
+  tutRender(); say("doc", "ひとつ前にもどるぞ。" + tsay()); tutFocus();
+}
+// 物質の下に並べる原子の□（係数 × 原子の数）。電荷は ⊕ ⊖ の数で表す。まだ決まっていなければ空
+function tutAtoms(f, v, pend) {
+  if (v == null) return '<span class="atoms none"></span>';
+  const c = parse(f); let h = "";
+  for (const e in c) {
+    if (e === CHARGE) { const n = Math.round(v * Math.abs(c[e])); h += `<span class="arow" title="電荷">${`<i class="qb">${c[e] > 0 ? "+" : "−"}</i>`.repeat(n)}</span>`; continue; }
+    const n = v * c[e], full = Math.floor(n + 1e-9), half = n - full > 1e-9;
+    h += `<span class="arow" title="${e} ${n} 個">${`<i class="sq" style="background:${elCol(e)}"></i>`.repeat(full)}${half ? `<i class="sq half" style="background:${elCol(e)}"></i>` : ""}</span>`;
+  }
+  return `<span class="atoms${pend ? " pend" : ""}">${h}</span>`;
+}
+// 大きな反応式の下の注釈：反応に出てくる元素の色の■を並べて「左右でそろえよう」
+function atomNote(p) {
+  const els = [], ion = p.L.concat(p.R).some(f => f.includes("^"));
+  p.L.concat(p.R).forEach(f => { for (const e in parse(f)) if (e !== CHARGE && !els.includes(e)) els.push(e); });
+  return `<div class="bnote">${els.map(e => `<span class="bn"><i class="sq" style="background:${elCol(e)}"></i>${e}</span>`).join("")}${ion ? '<span class="bn"><i class="qb">+</i>電荷</span>' : ""}<span>の数を、左辺と右辺でそろえよう</span></div>`;
+}
+// 講義のキー操作：数を選ぶ段では ↑↓ で数（係数・原子の数）を変える。Enter はボタン以外から押すと「決定」
+function tutKey(e) {
+  const st = S.tut && !S.tut.done ? tstep() : null, a = document.activeElement;
+  if (st && st.t === "write" && (e.key === "Backspace" || e.key === "Delete") && a && a.dataset && a.dataset.wslot != null) {
+    e.preventDefault(); kb = true; const j = +a.dataset.wslot, w = S.tut.w;
+    w.slots[j] = null; w.marks = null; w.active = j; wRefocus = { slot: j }; tutRender(); return true;
+  }
+  if (!st || (st.t !== "count" && st.t !== "coef")) return false;
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+    e.preventDefault(); kb = true;
+    const d = e.key === "ArrowUp" ? 1 : -1;
+    const btn = document.querySelector(`#tutInput [data-step="${d}"]`);
+    if (btn) btn.click();
+    return true;
+  }
+  if (e.key === "Enter" && !(a && a.tagName === "BUTTON" && a.id !== "tutSpin")) { e.preventDefault(); kb = true; $("tutOk")?.click(); return true; }
+  return false;
+}
+function tutWrong(msg) {
+  S.tut.miss++;
+  $("tutMsg").className = "msg ng"; $("tutMsg").innerHTML = msg;
+  say("doc", "おしいのう。" + tstep().hint);
+}
+function tutAdvance(sayText) {
+  const p = tcur();
+  S.tut.k++; S.tut.val = 1;
+  if (S.tut.k >= p.steps.length) {
+    S.tut.done = true; S.res[S.tut.i] = { stars: 3 };
+    const now = performance.now(); scene.fx = { ok: true, t0: now, until: now + 2600 };
+    tutRender(); say("doc", (sayText ? sayText + " " : "") + p.done);
+  } else { tutRender(); say("doc", (sayText ? sayText + " " : "") + tstep().text); }
+  tutFocus();
+}
+$("tutPanel").addEventListener("click", e => {
+  if (S.step !== "tut") return;
+  const p = tcur(), st = S.tut.done ? null : tstep(), sp = p.L.concat(p.R);
+  const pk = e.target.closest("[data-pick]"), sb = e.target.closest("[data-step]");
+  $("tutMsg").className = "msg"; $("tutMsg").innerHTML = "";
+  if (e.target.closest("#tutBack")) return tutBack();
+  if (e.target.closest("#tutNext")) { if (S.tut.i + 1 < TUT.length) tutLoad(S.tut.i + 1); else tutFinish(); return; }
+  if (!st) return;
+  if (st.t === "write") {
+    const ws = e.target.closest("[data-wslot]"), wt = e.target.closest("[data-wtile]");
+    if (ws) return wCycle(+ws.dataset.wslot);
+    if (wt) { if (!wDragMoved) wTap(+wt.dataset.wtile); return; }
+    if (e.target.closest("#tutWOk")) return wCheck();
+    return;
+  }
+  if (pk) {
+    const j = +pk.dataset.pick;
+    if (j !== st.ans) return tutWrong(`${fmt(sp[j])} ではないぞ。${st.hint}`);
+    tutSave(); S.tut.coefs[j] = 1;
+    $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = `${fmt(sp[j])} の係数を 1 とおいた。`;
+    return tutAdvance(`よし、${fmt(sp[j])} を 1 とおくぞ。`);
+  }
+  if (sb) {
+    const half = st.t === "coef" && !p.intOnly, d = +sb.dataset.step, stepv = half ? 0.5 : 1, mn = half ? 0.5 : 1;   // 係数は 1/2 ずつ（整数だけの問題は 1 ずつ）
+    S.tut.val = Math.max(mn, Math.min(st.t === "coef" ? 10 : 30, S.tut.val + d * stepv));   // 係数は 10 まで
+    tutRender(); requestAnimationFrame(() => $("tutSpin")?.focus({ preventScroll: true }));
+    return;
+  }
+  if (e.target.closest("#tutOk")) {
+    if (st.t === "count") {
+      if (S.tut.val !== st.ans) return tutWrong(`${S.tut.val} 個ではないぞ。${st.hint}`);
+      tutSave();
+      $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = `正解！ ${st.el} は ${st.ans} 個必要。`;
+      return tutAdvance(`そのとおり、${st.el} は ${st.ans} 個じゃ。`);
+    }
+    if (S.tut.val !== st.ans) return tutWrong(`${fracHtml(S.tut.val)} ではないぞ。${st.hint}`);
+    tutSave(); S.tut.coefs[st.target] = st.ans;
+    $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = st.after ? `正解！ ${st.after}` : `正解！ ${fmt(sp[st.target])} の係数は ${fracHtml(st.ans)}。`;
+    return tutAdvance(st.after || "そのとおりじゃ。");
+  }
+  if (e.target.closest("#tutDouble")) {
+    tutSave(); S.tut.coefs = S.tut.coefs.map(x => x * 2);
+    $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = `全体を 2 倍した：${S.tut.coefs.join("、")}`;
+    return tutAdvance("全体を 2 倍すれば、分数が消えるのう。");
+  }
+});
+function tutFinish() {
+  S.step = "end";
+  { const be = $("bigEq"); if (be) { be.hidden = true; be.classList.remove("tut"); } }
+  $("endBig").textContent = "講義完了";
+  $("endRank").innerHTML = "";
+  $("endMsg").textContent = "係数の決め方がわかったら、係数モードでほかの反応式にも挑戦してみよう。";
+  $("endScreen").hidden = false; $("talk").hidden = true; scene.fx = null;
+  $("review").innerHTML = TUT.map((p, i) => `<li><span class="nm">${i + 1}. ${p.name}</span><span class="st">✓ クリア</span></li>`).join("");
+  $("meta").hidden = true; $("life").hidden = false; $("score").hidden = false;
+  show("reviewPanel");
+  setTimeout(() => say("app", pickLine("tutEnd", ["博士、係数の決め方、わかってきました！", "1 とおいて、順番に合わせて、分数なら 2 倍…ですね！"])), reduceMotion ? 0 : 400);
+  $("retryBtn").focus();
+}
+
 let kb = false;
 // 選んだものが見えるようにスクロールする。上の「付せん」「やめる」なら、いちばん上まで戻す
 function reveal(el) {
@@ -2116,7 +2620,7 @@ document.addEventListener("keydown", e => {
 
 const pick = (group, fn) => $(group).addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (!b) return; fn(b.dataset.v); renderMenu(); });
 pick("xsOpts", v => { S.xs = v === "1"; store.set("keisu.xs", S.xs); });
-pick("modeOpts", v => { S.mode = v === "qty" ? "qty" : "coef"; store.set("keisu.mode", S.mode); });
+pick("modeOpts", v => { S.mode = ["qty", "tut"].includes(v) ? v : "coef"; store.set("keisu.mode", S.mode); });
 pick("lvOpts", v => { S.lv = /^\d$/.test(v) ? +v : v; store.set("keisu.lv", S.lv); });
 pick("cntOpts", v => { S.cnt = v === "all" ? "all" : +v; store.set("keisu.cnt", S.cnt); });
 pick("ionOpts", v => { S.ion = v === "1"; store.set("keisu.ion", S.ion); });
@@ -2206,7 +2710,7 @@ const inClosed = el => { for (let d = el.closest("details"); d; d = d.parentElem
 const shown = el => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 && !el.closest("[hidden]") && !inClosed(el); };
 const navItems = () => [...document.querySelectorAll(listOpen() ? "#listPage button:not([disabled]), #listPage summary" : ".side button:not([disabled])")].filter(shown);
 function firstFocus() {
-  const el = listOpen() ? $("listBack") : S.step === "end" ? $("retryBtn") : $("startBtn");
+  const el = listOpen() ? $("listBack") : S.step === "end" ? $("retryBtn") : S.step === "tut" ? ($("tutSpin") || document.querySelector("#tutEq .wslot, #tutTray button, #tutInput button") || $("quitBtn")) : $("startBtn");
   el.focus({ preventScroll: true }); el.scrollIntoView({ block: "nearest" });
 }
 function moveFocus(dir) {
@@ -2245,6 +2749,7 @@ function moveFocus(dir) {
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (!listOpen() && S.step === "game") return;   // 問題中は、上のキー操作を使う
+  if (!listOpen() && S.step === "tut" && tutKey(e)) return;   // 講義：↑↓ で数を変える
   kb = true;
   const dir = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" }[e.key];
   if (dir) { if (moveFocus(dir) || dir === "left" || dir === "right") e.preventDefault(); return; }
