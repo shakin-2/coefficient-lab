@@ -119,6 +119,9 @@ button:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
 .eq .op { font-family: var(--f-pixel); font-size: 1.3rem; color: var(--muted); padding: 0 2px; }
 .eq .arrow { font-family: var(--f-pixel); font-size: 1.5rem; padding: 0 4px; }
 .term { display: flex; align-items: center; gap: 2px; padding: 2px 8px 2px 2px; background: var(--panel-2); }
+.term.col { flex-direction: column; align-items: flex-start; gap: 4px; }
+.term .tline { display: flex; align-items: center; gap: 2px; }
+.term .atoms { font-size: 1.3rem; padding-left: .2em; }
 .term:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .term.sel { box-shadow: 0 0 0 3px var(--gold); background: var(--sel); }
 .stepper { display: grid; justify-items: center; }
@@ -1341,19 +1344,22 @@ function renderBigEq(p, lock) {
 }
 function renderEquation() {
   const p = cur(), lock = S.solved || S.shown || S.life <= 0;
+  // 初級は、反応式の下に原子の□を並べる（大きな反応式が見えている画面では、そちらに出すので省く）
+  const be = $("bigEq");
+  renderBigEq(p, lock);
+  const atoms = p.lv === 0 && !(be && getComputedStyle(be).display !== "none");
   const term = (f, j) => `
-    <div class="term${j === S.sel ? " sel" : ""}" tabindex="0" data-j="${j}" aria-label="${f.replace("^", "")} の係数 ${S.coefs[j]}">
+    <div class="term${atoms ? " col" : ""}${j === S.sel ? " sel" : ""}" tabindex="0" data-j="${j}" aria-label="${f.replace("^", "")} の係数 ${S.coefs[j]}">${atoms ? '<div class="tline">' : ""}
       <div class="stepper">
         <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-label="係数を増やす" ${S.coefs[j] >= MAX || lock ? "disabled" : ""}>△</button>
         <span class="coef ${S.res[S.idx] && S.res[S.idx].auto ? "auto" : S.coefs[j] === 1 ? "one" : ""}" id="coef-${j}">${S.coefs[j]}</span>
         <button type="button" tabindex="-1" data-j="${j}" data-d="-1" aria-label="係数を減らす" ${S.coefs[j] <= MIN || lock ? "disabled" : ""}>▽</button>
       </div>
-      <span class="formula">${fmt(f)}</span>
+      <span class="formula">${fmt(f)}</span>${atoms ? "</div>" + tutAtoms(f, S.coefs[j], false) : ""}
     </div>`;
   const side = (arr, off) => `<div class="sidegrp">${arr.map((f, k) => (k ? '<span class="op">+</span>' : "") + term(f, k + off)).join("")}</div>`;
   $("eq").innerHTML = side(p.L, 0) + '<span class="arrow">⟶</span>' + side(p.R, p.L.length);
   $("eq").classList.toggle("ok", S.solved);
-  renderBigEq(p, lock);
 }
 function renderLedger() {
   const box = $("ledger");
