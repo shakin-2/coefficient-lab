@@ -2150,14 +2150,14 @@ const TF = fmt;
 const TUT = [
   { name: "メタンの燃焼", L: ["CH4", "O2"], R: ["CO2", "H2O"], a: [1, 2, 1, 2], style: "B", intOnly: true, steps: [   // 分数が出ないので、係数は整数で選ぶ
     { t: "pick", ans: 0, title: "係数を 1 とおく物質を選ぶ", text: `まず、<strong class="tq">いちばん多くの原子でできている物質を選んで、その係数を 1 とおく</strong>のじゃ。`, hint: `原子の数は、${TF("CH4")} が 5 個、${TF("O2")} が 2 個、${TF("CO2")} が 3 個、${TF("H2O")} が 3 個じゃ。` },
-    { t: "count", target: 2, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CH4")}（係数 1）に C は 1 個。右辺で C をふくむのは ${TF("CO2")} だけじゃ。右辺に C は何個必要かな？`, hint: `左辺の C は 1 × 1 ＝ 1 個。右辺も同じ数にするのじゃ。`, after: `${TF("CO2")} 1 個に C は 1 個なので、${TF("CO2")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
-    { t: "count", target: 3, el: "H", ans: 4, per: 2, title: "H の数をそろえる", text: `${TF("CH4")} に H は 4 個。右辺で H をふくむのは ${TF("H2O")} だけじゃ。右辺に H は何個必要かな？`, hint: `左辺の H は 1 × 4 ＝ 4 個じゃ。`, after: `${TF("H2O")} 1 個に H は 2 個なので、${TF("H2O")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
-    { t: "count", target: 1, el: "O", ans: 4, per: 2, title: "O の数をそろえる", text: `最後は O じゃ。右辺の O を数えて、同じ数の O を左辺の ${TF("O2")} でまかなおう。左辺に O は何個必要かな？`, hint: `右辺の O は、${TF("CO2")} 1 × 2 ＋ ${TF("H2O")} 2 × 1 ＝ 4 個じゃ。`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
+    { t: "info", target: 2, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CH4")}（係数 1）に C は 1 個。右辺で C をふくむのは ${TF("CO2")} だけじゃ。<strong class="tq">右辺にも C が 1 個必要</strong>じゃ。`, hint: `左辺の C は 1 × 1 ＝ 1 個。右辺も同じ数にするのじゃ。`, after: `${TF("CO2")} 1 個に C は 1 個なので、${TF("CO2")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
+    { t: "info", target: 3, el: "H", ans: 4, per: 2, title: "H の数をそろえる", text: `${TF("CH4")}（係数 1）に H は 4 個。右辺で H をふくむのは ${TF("H2O")} だけじゃ。<strong class="tq">右辺にも H が 4 個必要</strong>じゃ。`, hint: `左辺の H は 1 × 4 ＝ 4 個じゃ。`, after: `${TF("H2O")} 1 個に H は 2 個なので、${TF("H2O")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
+    { t: "info", target: 1, el: "O", ans: 4, per: 2, title: "O の数をそろえる", text: `最後は O じゃ。右辺の O は、${TF("CO2")} 1 × 2 ＋ ${TF("H2O")} 2 × 1 ＝ 4 個。<strong class="tq">左辺の ${TF("O2")} で、O を 4 個まかなう</strong>のじゃ。`, hint: `右辺の O は、${TF("CO2")} 1 × 2 ＋ ${TF("H2O")} 2 × 1 ＝ 4 個じゃ。`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 4 ÷ 2 ＝ 2 じゃ。` },
   ], done: "分数が出なかったので、これで完成じゃ！ 係数は 1 も書かずに省略するぞ。" },
   { name: "一酸化炭素の燃焼", L: ["CO", "O2"], R: ["CO2"], a: [2, 1, 2], style: "B", steps: [
     { t: "pick", ans: 2, title: "係数を 1 とおく物質を選ぶ", text: `<strong class="tq">いちばん多くの原子でできている物質を選んで、その係数を 1 とおく</strong>のじゃ。`, hint: `原子の数は、${TF("CO")} が 2 個、${TF("O2")} が 2 個、${TF("CO2")} が 3 個じゃ。` },
-    { t: "count", target: 0, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CO2")}（係数 1）に C は 1 個。左辺で C をふくむのは ${TF("CO")} だけじゃ。左辺に C は何個必要かな？`, hint: `右辺の C は 1 × 1 ＝ 1 個じゃ。`, after: `${TF("CO")} 1 個に C は 1 個なので、${TF("CO")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
-    { t: "count", target: 1, el: "O", ans: 1, per: 2, title: "O の数をそろえる", text: `右辺の O は ${TF("CO2")} に 2 個。左辺では ${TF("CO")} がすでに O を 1 個もっておる。${TF("O2")} から O は何個必要かな？`, note: `左辺の O：${TF("CO")} の 1 個 ＋ ${TF("O2")} から ？ 個 ＝ 右辺の O 2 個。この ？ に入る数を答えよう。`, hint: `1 ＋ ？ ＝ 2 の ？ に入る数じゃ。右辺の O 2 個 − ${TF("CO")} の O 1 個 ＝ ？`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 1 ÷ 2 ＝ 1/2 じゃ。分数になったのう。` },
+    { t: "info", target: 0, el: "C", ans: 1, per: 1, title: "C の数をそろえる", text: `${TF("CO2")}（係数 1）に C は 1 個。左辺で C をふくむのは ${TF("CO")} だけじゃ。<strong class="tq">左辺にも C が 1 個必要</strong>じゃ。`, hint: `右辺の C は 1 × 1 ＝ 1 個じゃ。`, after: `${TF("CO")} 1 個に C は 1 個なので、${TF("CO")} の係数は 1 ÷ 1 ＝ 1 じゃ。` },
+    { t: "info", target: 1, el: "O", ans: 1, per: 2, title: "O の数をそろえる", text: `右辺の O は ${TF("CO2")} に 2 個。左辺では ${TF("CO")} がすでに O を 1 個もっておる。<strong class="tq">${TF("O2")} からは、O が 2 − 1 ＝ 1 個あればよい</strong>のじゃ。`, note: `左辺の O：${TF("CO")} の 1 個 ＋ ${TF("O2")} から 1 個 ＝ 右辺の O 2 個`, hint: `1 ＋ ？ ＝ 2 の ？ に入る数じゃ。右辺の O 2 個 − ${TF("CO")} の O 1 個 ＝ ？`, after: `${TF("O2")} 1 個に O は 2 個なので、${TF("O2")} の係数は 1 ÷ 2 ＝ 1/2 じゃ。分数になったのう。` },
     { t: "double", title: "分母をはらう", text: `係数に分数 1/2 がある。係数は整数で書くから、全体を 2 倍するのじゃ。` },
   ], done: "全体を 2 倍して、整数の係数になった。これで完成じゃ！" },
   { name: "エタンの燃焼", L: ["C2H6", "O2"], R: ["CO2", "H2O"], a: [2, 7, 4, 6], style: "A", steps: [
@@ -2176,7 +2176,7 @@ const TUT = [
 ];
 TUT.forEach(p => {
   const sp = p.L.concat(p.R);
-  p.steps = p.steps.flatMap(st => st.t !== "count" ? [st] : [st, { t: "coef", target: st.target, el: st.el, ans: st.ans / st.per, after: st.after,
+  p.steps = p.steps.flatMap(st => st.t !== "info" ? [st] : [st, { t: "coef", target: st.target, el: st.el, ans: st.ans / st.per, after: st.after,
     title: `${TF(sp[st.target])} の係数を決める`,
     text: `${st.el} は ${st.ans} 個必要じゃ。${TF(sp[st.target])} 1 個に ${st.el} は ${st.per} 個ふくまれる。${TF(sp[st.target])} の係数はいくつかな？${st.ans % st.per ? "（分数になってもよいぞ。△▽ で 1/2 ずつ変わる）" : ""}`,
     hint: `必要な ${st.el} の数 ${st.ans} 個 ÷ ${TF(sp[st.target])} 1 個にふくまれる ${st.el} の数 ${st.per} 個 ＝ ？` }]);
@@ -2245,7 +2245,7 @@ function tutCounts() {   // 決まった係数だけで数える。まだ決ま�
 function tutRender() {
   const p = tcur(), st = S.tut.done ? null : tstep(), sp = p.L.concat(p.R), n = TUT.length;
   $("qnum").textContent = `講義 ${S.tut.i + 1} / ${n}`;
-  $("tutNo").textContent = `講義 ${S.tut.i + 1} / ${n}　${p.style === "B" ? "原子の数 → 係数の順に答えよう" : "係数を自分で決めよう"}${p.ion ? "・イオン反応式" : ""}`;
+  $("tutNo").textContent = `講義 ${S.tut.i + 1} / ${n}　${p.style === "B" ? "原子の数を確かめて、係数を答えよう" : "係数を自分で決めよう"}${p.ion ? "・イオン反応式" : ""}`;
   $("tutName").textContent = p.name;
   $("tutDesc").innerHTML = p.desc ? `<strong class="tq">${p.desc}</strong>` : ""; $("tutDesc").hidden = !p.desc || !st || st.t !== "write";   // 反応のようすの文は、書く段のときだけ
   $("tutBack").disabled = !S.tut.hist.length;
@@ -2272,6 +2272,7 @@ function tutRender() {
       $("tutInput").innerHTML = "";
       $("tutTray").innerHTML = `<div class="wtray">${w.tiles.map((t, i) => { const u = w.slots.includes(i); return `<button class="wtile px${u ? " used" : ""}" type="button" data-wtile="${i}"${u ? " disabled" : ""} aria-label="${t.replace("^", "")} のタイル">${fmt(t)}</button>`; }).join("")}</div>
         <div class="row-end"><button class="btn px" type="button" id="tutWOk"${w.slots.some(v => v == null) ? " disabled" : ""}>決定</button></div>`; }
+    else if (st.t === "info") $("tutInput").innerHTML = `<div class="row-end"><button class="btn px" type="button" id="tutInfoNext">次へ ▶</button></div>`;   // 原子の数は答えさせず、読んで進む
     else if (st.t === "double") $("tutInput").innerHTML = `<div class="row-end"><button class="btn px" type="button" id="tutDouble">全体を 2 倍する</button></div>`;
     else {
       const unit = st.t === "count" ? (st.el === CHARGE ? "" : " 個") : "";
@@ -2291,9 +2292,9 @@ function tutRender() {
   }).join("")}</tbody></table>`;
   $("tutTblBox").hidden = !!writing;
   $("tutTray").hidden = !writing; if (!writing) $("tutTray").innerHTML = "";   // タイルのパネルは、反応式のすぐ下（段の説明の上）   // 書く段では、化学式がわかってしまうので表を出さない
-  const look = st && st.t === "count";
+  const look = st && (st.t === "count" || st.t === "info");
   $("tutTblBox").classList.toggle("look", !!look);
-  $("tutTblH").innerHTML = look ? "原子の数 <span class=\"look-tag\">◀ この表で数えよう</span>" : "原子の数";
+  $("tutTblH").innerHTML = look ? "原子の数 <span class=\"look-tag\">◀ この表で確かめよう</span>" : "原子の数";
   // ドット絵の原子カウンター：決まった係数だけで積み、いま合わせている元素の列を光らせる
   S.coefs = S.tut.coefs.map(x => x == null ? 0 : x);
   S.solved = S.tut.done; S.hint = true;
@@ -2507,6 +2508,7 @@ $("tutPanel").addEventListener("click", e => {
     $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = st.after ? `正解！ ${st.after}` : `正解！ ${fmt(sp[st.target])} の係数は ${fracHtml(st.ans)}。`;
     return tutAdvance(st.after || "そのとおりじゃ。");
   }
+  if (e.target.closest("#tutInfoNext")) { tutSave(); return tutAdvance(""); }
   if (e.target.closest("#tutDouble")) {
     tutSave(); S.tut.coefs = S.tut.coefs.map(x => x * 2);
     $("tutMsg").className = "msg ok"; $("tutMsg").innerHTML = `全体を 2 倍した：${S.tut.coefs.join("、")}`;
