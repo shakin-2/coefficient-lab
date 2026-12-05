@@ -1333,7 +1333,7 @@ function updateScene() {
 }
 
 function renderBigEq(p, lock) {
-  const auto = S.res[S.idx] && S.res[S.idx].auto, atoms = p.lv !== 2;   // 上級は、物質の下の原子の□を出さない
+  const auto = S.res[S.idx] && S.res[S.idx].auto, atoms = p.lv !== 2 && (S.hint || S.solved || S.shown);   // 上級と「ヒント：かくす」のときは、物質の下の原子の□を出さない
   const bt = (f, j) => `<span class="bterm${atoms ? " col" : ""}${j === S.sel ? " sel" : ""}" data-j="${j}"><span class="bline"><span class="bst">
       <button type="button" tabindex="-1" data-j="${j}" data-d="1" aria-label="係数を増やす" ${S.coefs[j] >= MAX || lock ? "disabled" : ""}>△</button>
       <span class="c${auto ? " auto" : S.coefs[j] === 1 ? " one" : ""}">${S.coefs[j]}</span>
@@ -1347,7 +1347,7 @@ function renderEquation() {
   // 初級は、反応式の下に原子の□を並べる（大きな反応式が見えている画面では、そちらに出すので省く）
   const be = $("bigEq");
   renderBigEq(p, lock);
-  const atoms = p.lv === 0 && !(be && getComputedStyle(be).display !== "none");
+  const atoms = p.lv === 0 && (S.hint || S.solved || S.shown) && !(be && getComputedStyle(be).display !== "none");   // 「ヒント：かくす」のときは出さない
   const term = (f, j) => `
     <div class="term${atoms ? " col" : ""}${j === S.sel ? " sel" : ""}" tabindex="0" data-j="${j}" aria-label="${f.replace("^", "")} の係数 ${S.coefs[j]}">${atoms ? '<div class="tline">' : ""}
       <div class="stepper">
